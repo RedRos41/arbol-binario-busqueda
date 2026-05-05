@@ -14,16 +14,6 @@ import vista.PanelLog;
 import vista.PanelPseudocodigo;
 import vista.VisualizadorArbol;
 
-/**
- * Punto de entrada de la aplicación.
- *
- * Layout:
- *   [Controles scrolleable] [ Visualizador ] [ Pseudocódigo / Log (split) ]
- *
- * La ventana arranca maximizada y respeta el tamaño de la pantalla
- * disponible. El panel de controles tiene scroll vertical para
- * adaptarse a pantallas pequeñas sin que el contenido se corte.
- */
 public class App extends Application {
 
     private static final double ANCHO_PREFERIDO = 1600;
@@ -89,11 +79,6 @@ public class App extends Application {
         return raiz;
     }
 
-    /**
-     * Envuelve el panel de controles en un ScrollPane vertical
-     * para que el contenido nunca se corte aunque la altura de
-     * la ventana sea pequeña. El ancho queda fijo al del panel.
-     */
     private ScrollPane envolverEnScroll(PanelControles controles) {
         ScrollPane scroll = new ScrollPane(controles);
         scroll.setFitToWidth(true);

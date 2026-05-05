@@ -1,7 +1,6 @@
 package controlador;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 
@@ -15,14 +14,6 @@ import vista.PanelLog.Tipo;
 import vista.PanelPseudocodigo;
 import vista.VisualizadorArbol;
 
-/**
- * Controlador principal. Recibe acciones, las traduce a operaciones
- * sobre el modelo y las anima en la vista. Para cada operación
- * "didáctica" (búsqueda, inserción, recorridos, amplitud) pide a
- * GuionesAnimacion la lista de pasos y los reproduce con un
- * Timeline; cada paso resalta nodos, una línea del pseudocódigo
- * y un mensaje de estado.
- */
 public class ControladorPrincipal implements AccionesArbol {
 
     private static final double VELOCIDAD_FALLBACK_MS = 450.0;

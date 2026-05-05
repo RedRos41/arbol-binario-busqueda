@@ -10,15 +10,6 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import modelo.Nodo;
 
-/**
- * Representación visual de un nodo del árbol como objeto del
- * Scene Graph (a diferencia de la versión con Canvas, donde se
- * dibujaba sobre píxeles).
- *
- * Cada NodoVisual está asociado al Nodo del modelo. Esto permite
- * animar transiciones individuales (translate, fade, scale) y
- * recibir eventos por nodo (hover, click).
- */
 public class NodoVisual extends Group {
 
     public enum Estado { NORMAL, RESALTADO, EXITO, ERROR }
@@ -60,7 +51,6 @@ public class NodoVisual extends Group {
         return nodo;
     }
 
-    /** Sincroniza el texto con el dato actual del Nodo. */
     public void sincronizarTexto() {
         texto.setText(String.valueOf(nodo.getDato()));
         centrarTexto();

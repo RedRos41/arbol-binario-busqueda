@@ -5,19 +5,7 @@ import java.util.List;
 
 import modelo.Nodo;
 
-/**
- * Calcula la posición (x, y) de cada nodo del árbol usando una
- * versión del algoritmo de Reingold-Tilford con contornos.
- *
- * Garantiza que ningún par de nodos se superponga, que los hermanos
- * queden equidistantes del padre y que cada subárbol quede centrado
- * respecto a su raíz. Es el estándar de "tidy trees".
- *
- * El algoritmo trabaja en tres pasadas:
- *   1. Postorden — asigna posición preliminar y modificador relativos.
- *   2. Preorden  — convierte preliminares en x absolutos.
- *   3. Normalización — desplaza el árbol para que el x mínimo sea cero.
- */
+// Reingold-Tilford con contornos: tres pasadas (prelim/mod, x absoluto, normalizar).
 public class LayoutArbol {
 
     private final double separacionMinima;
@@ -38,7 +26,7 @@ public class LayoutArbol {
         normalizar(raiz);
     }
 
-    /** Postorden: asigna prelim y mod. */
+    // Postorden: asigna prelim y mod.
     private void primeraPasada(Nodo nodo) {
         if (nodo == null) {
             return;
@@ -59,7 +47,6 @@ public class LayoutArbol {
         }
     }
 
-    /** Resuelve la separación entre dos subárboles y centra al padre. */
     private void ajustarHijos(Nodo padre, Nodo izq, Nodo der) {
         double offset = calcularOffsetMinimo(izq, der);
         if (offset > 0) {
@@ -69,12 +56,7 @@ public class LayoutArbol {
         padre.setPrelim((izq.getPrelim() + der.getPrelim()) / 2.0);
     }
 
-    /**
-     * Compara el contorno derecho del subárbol izquierdo con el
-     * contorno izquierdo del subárbol derecho y devuelve cuánto
-     * hay que desplazar el subárbol derecho para que la separación
-     * mínima sea respetada en todos los niveles.
-     */
+    // Desplazamiento del subárbol derecho para respetar separacionMinima en todos los niveles.
     private double calcularOffsetMinimo(Nodo izq, Nodo der) {
         List<Double> contornoIzq = new ArrayList<>();
         List<Double> contornoDer = new ArrayList<>();
@@ -93,7 +75,6 @@ public class LayoutArbol {
         return offsetMaximo;
     }
 
-    /** Recorre un subárbol acumulando el contorno (lado izquierdo o derecho). */
     private void recolectarContorno(Nodo nodo, boolean lateralDerecho,
                                      double modAcumulado, int nivel,
                                      List<Double> contorno) {
@@ -115,7 +96,7 @@ public class LayoutArbol {
                 siguienteMod, nivel + 1, contorno);
     }
 
-    /** Preorden: convierte prelim+mod acumulado en x absoluto. */
+    // Preorden: convierte prelim + mod acumulado en x absoluto.
     private void segundaPasada(Nodo nodo, double modAcumulado) {
         if (nodo == null) {
             return;
@@ -135,7 +116,6 @@ public class LayoutArbol {
         asignarY(nodo.getHijoDerecho(), nivel + 1);
     }
 
-    /** Desplaza el árbol horizontalmente para que x mínimo sea cero. */
     private void normalizar(Nodo raiz) {
         double minX = obtenerMinX(raiz, Double.MAX_VALUE);
         if (minX >= 0) {

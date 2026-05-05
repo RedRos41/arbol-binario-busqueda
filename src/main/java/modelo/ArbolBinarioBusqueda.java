@@ -5,23 +5,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-/**
- * Árbol Binario de Búsqueda (ABB).
- *
- * Implementa todas las operaciones listadas en la diapositiva
- * "Operaciones del árbol binario" del documento del curso:
- * estaVacio, agregar, recorrer (Inorden, Preorden, Postorden),
- * existe, obtenerPeso, obtenerAltura, obtenerNivel, contarHojas,
- * obtenerMenor, obtenerMayor, obtenerNodoMenor, obtenerNodoMayor,
- * imprimirAmplitud, eliminar y borrarArbol.
- *
- * Convención de altura (según el documento):
- *   altura = longitud del camino más largo desde la raíz + 1.
- * Por lo tanto la altura de un árbol vacío es 0 y la de un árbol
- * de un solo nodo es 1.
- *
- * Convención de nivel: la raíz está en el nivel 0.
- */
+// Convenciones del PDF del curso:
+//   altura = longitud del camino más largo + 1 (vacío = 0, un nodo = 1)
+//   nivel  = la raíz está en 0
 public class ArbolBinarioBusqueda {
 
     private Nodo raiz;
@@ -249,11 +235,7 @@ public class ArbolBinarioBusqueda {
         return reemplazar(nodo);
     }
 
-    /**
-     * Reemplaza el nodo a eliminar según el número de hijos.
-     * Para el caso de dos hijos se usa el menor del subárbol
-     * derecho (sucesor inorden), tal como se describe en el PDF.
-     */
+    // Caso con dos hijos: sustituir por el sucesor inorden (PDF del curso).
     private Nodo reemplazar(Nodo nodo) {
         if (nodo.getHijoIzquierdo() == null) {
             return nodo.getHijoDerecho();

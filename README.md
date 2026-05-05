@@ -1,124 +1,72 @@
 # Árbol Binario de Búsqueda
 
-Aplicación gráfica en **Java + JavaFX** para visualizar la ejecución
-de los métodos de un Árbol Binario de Búsqueda con animaciones nodo
-a nodo, pseudocódigo lateral resaltado y mensajes de comparación
-visibles en cada paso.
+App Java + JavaFX para visualizar paso a paso los métodos de un ABB,
+con pseudocódigo lateral resaltado y mensajes de comparación en cada paso.
 
-> Universidad del Quindío — Estructura de Datos
-> Profesor: Robinson Arias Muñoz
-> Estudiante: Derek (RedRos41)
-
----
+Universidad del Quindío — Estructura de Datos. Profesor: Robinson Arias Muñoz.
 
 ## Requisitos
 
-- **JDK 21** (o superior)
-- **Maven 3.8+**
+- JDK 21
+- Maven 3.8+
 
-Verificación rápida:
-
-```bash
-java -version    # debe mostrar 21.x.x
-mvn -version     # debe mostrar 3.8+ y Java version 21
-```
-
-## Ejecución
-
-Desde la raíz del proyecto:
+## Ejecutar
 
 ```bash
 mvn clean javafx:run
 ```
 
-Maven descarga JavaFX 21 automáticamente la primera vez (~50 MB).
-Las siguientes ejecuciones arrancan en pocos segundos.
+La primera vez Maven descarga JavaFX (~50 MB).
 
----
+En Windows existe `ejecutar.bat` (no incluido en el repo) que descarga
+JDK y Maven a carpetas locales si no están instalados.
 
-## Operaciones implementadas
+## Operaciones
 
-Todos los métodos de la diapositiva *"Operaciones del árbol binario"*
-del documento del curso, con los nombres exactos en español:
+Las 14 de la diapositiva *"Operaciones del árbol binario"*:
 
-- `estaVacio()`
-- `agregar(int dato)` *— con animación del descenso hasta el hueco*
-- `recorrerInorden()`, `recorrerPreorden()`, `recorrerPostorden()`
-- `existe(int dato)` *— con animación del camino y comparaciones visibles*
-- `obtenerPeso()`
-- `obtenerAltura()` *— longitud del camino más largo + 1, según el PDF*
-- `obtenerNivel(int dato)` *— la raíz está en el nivel 0*
-- `contarHojas()`
-- `obtenerMenor()`, `obtenerMayor()`
-- `obtenerNodoMenor()`, `obtenerNodoMayor()`
-- `imprimirAmplitud()`
-- `eliminar(int dato)` *— usa el sucesor inorden, según el PDF*
-- `borrarArbol()`
+`estaVacio`, `agregar`, `recorrerInorden`, `recorrerPreorden`,
+`recorrerPostorden`, `existe`, `obtenerPeso`, `obtenerAltura`,
+`obtenerNivel`, `contarHojas`, `obtenerMenor`, `obtenerMayor`,
+`obtenerNodoMenor`, `obtenerNodoMayor`, `imprimirAmplitud`,
+`eliminar`, `borrarArbol`.
 
----
+Convenciones del PDF: altura del árbol vacío = 0, de un solo nodo = 1
+(camino más largo + 1). Nivel de la raíz = 0. Eliminación con dos hijos
+usa el sucesor inorden.
 
-## Capacidades de la interfaz
+## Interfaz
 
-- Cada nodo es un objeto JavaFX individual; al insertar/eliminar,
-  los nodos se deslizan animados a su nueva posición.
-- Layout **Reingold-Tilford**: distribución sin solapamientos, con
-  hermanos equidistantes del padre y subárboles centrados.
-- **Animaciones paso a paso** para búsqueda, inserción, recorridos
-  y amplitud.
-- **Pseudocódigo lateral** con la línea actual resaltada en cada paso.
-- **Comparaciones visibles**: textos como `30 < 50 → ir a la izquierda`
-  durante la ejecución del algoritmo.
-- **Zoom** con la rueda del ratón (0.4× a 2.5×) y **pan** arrastrando
-  el fondo del visualizador.
-- **Slider** de velocidad de animación (100–1500 ms por paso).
-- Botón **Centrar vista** para resetear zoom y posición.
-- **Enter** en cualquier campo numérico ejecuta la acción asociada.
-- Ventana **adaptativa**: arranca maximizada y el panel de controles
-  tiene scroll vertical si el alto no alcanza.
+- Animación paso a paso para búsqueda, inserción, recorridos y amplitud.
+- Pseudocódigo lateral con la línea actual resaltada.
+- Comparaciones visibles (`30 < 50 → ir a la izquierda`).
+- Layout Reingold-Tilford (sin solapamientos, subárboles centrados).
+- Zoom con la rueda (0.4× a 2.5×), pan arrastrando, slider de velocidad
+  (100–1500 ms/paso), botón para centrar.
+- Enter en cualquier campo numérico ejecuta la acción.
 
----
-
-## Estructura del proyecto
+## Estructura
 
 ```
-arbol-binario-busqueda/
-├── pom.xml                                   # Configuración Maven
-├── README.md
-└── src/main/
-    ├── java/
-    │   ├── App.java                          # Punto de entrada
-    │   ├── modelo/
-    │   │   ├── Nodo.java
-    │   │   └── ArbolBinarioBusqueda.java     # Lógica del ABB
-    │   ├── vista/
-    │   │   ├── VisualizadorArbol.java        # Scene Graph + animaciones
-    │   │   ├── NodoVisual.java               # Cada nodo como objeto JavaFX
-    │   │   ├── PanelControles.java           # Botones, inputs y slider
-    │   │   ├── PanelPseudocodigo.java        # Código + línea + estado
-    │   │   └── PanelLog.java                 # Historial de operaciones
-    │   ├── controlador/
-    │   │   ├── AccionesArbol.java            # Interfaz de acciones
-    │   │   ├── PasoAnimacion.java            # Record (nodos + línea + mensaje)
-    │   │   ├── GuionesAnimacion.java         # Genera el guion de cada operación
-    │   │   └── ControladorPrincipal.java     # Orquesta modelo, vista y log
-    │   └── util/
-    │       └── LayoutArbol.java              # Reingold-Tilford
-    └── resources/
-        └── estilos.css                       # Tema oscuro moderno
+src/main/
+├── java/
+│   ├── App.java                           Punto de entrada
+│   ├── modelo/
+│   │   ├── Nodo.java
+│   │   └── ArbolBinarioBusqueda.java      Lógica del ABB
+│   ├── vista/
+│   │   ├── VisualizadorArbol.java         Scene Graph + animaciones
+│   │   ├── NodoVisual.java
+│   │   ├── PanelControles.java
+│   │   ├── PanelPseudocodigo.java
+│   │   └── PanelLog.java
+│   ├── controlador/
+│   │   ├── AccionesArbol.java             Interfaz vista→controlador
+│   │   ├── PasoAnimacion.java
+│   │   ├── GuionesAnimacion.java          Construye los pasos
+│   │   └── ControladorPrincipal.java
+│   └── util/
+│       └── LayoutArbol.java               Reingold-Tilford
+└── resources/
+    └── estilos.css
 ```
-
----
-
-## Notas de implementación
-
-- **Altura** según convención del PDF: árbol vacío = 0, un solo nodo = 1,
-  longitud del camino más largo + 1.
-- **Nivel** de la raíz = 0.
-- **Eliminación con dos hijos**: se usa el menor del subárbol derecho
-  (sucesor inorden), tal como se describe en la sección 7 del documento.
-- **Inserción de duplicados**: rechazada; queda registrada en el log
-  como error.
-- El **modelo está separado** del layout y de la vista; los campos
-  `prelim` y `mod` del nodo solo los usa `LayoutArbol`.
-- Arquitectura **MVC** con `controlador.AccionesArbol` como interfaz
-  entre vista y controlador.

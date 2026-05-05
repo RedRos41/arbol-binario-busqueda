@@ -10,15 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Panel lateral que muestra el pseudocódigo de la operación que
- * se está animando, resaltando la línea activa en cada paso, y
- * un texto de estado en la parte inferior con la comparación o
- * acción que se acaba de ejecutar (por ejemplo "30 < 50 → izq").
- *
- * Los pseudocódigos están en español, escritos en un estilo
- * cercano al que usaría el profesor en clase.
- */
 public class PanelPseudocodigo extends VBox {
 
     private static final Map<String, List<String>> CODIGOS = construirCodigos();
@@ -59,7 +50,6 @@ public class PanelPseudocodigo extends VBox {
                 etiquetaEstado, estado);
     }
 
-    /** Carga el pseudocódigo de la operación indicada. */
     public void mostrarOperacion(String nombre) {
         tituloOperacion.setText(nombre);
         contenedorLineas.getChildren().clear();
@@ -74,7 +64,7 @@ public class PanelPseudocodigo extends VBox {
         }
     }
 
-    /** Resalta la línea indicada (1-indexada). */
+    // numero es 1-indexado.
     public void resaltarLinea(int numero) {
         if (lineaResaltada >= 1 && lineaResaltada <= etiquetasLineas.size()) {
             etiquetasLineas.get(lineaResaltada - 1)

@@ -10,14 +10,6 @@ import java.util.Set;
 import modelo.ArbolBinarioBusqueda;
 import modelo.Nodo;
 
-/**
- * Construye la secuencia de pasos (PasoAnimacion) que la vista
- * debe reproducir para cada operación.
- *
- * Cada método retorna una lista que el controlador anima paso a
- * paso: en cada paso se actualiza el conjunto de nodos resaltados,
- * la línea del pseudocódigo y el mensaje de estado mostrado.
- */
 public class GuionesAnimacion {
 
     private final ArbolBinarioBusqueda arbol;

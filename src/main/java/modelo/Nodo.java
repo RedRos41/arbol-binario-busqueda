@@ -1,24 +1,15 @@
 package modelo;
 
-/**
- * Representa un nodo del árbol binario de búsqueda.
- * Cada nodo almacena un dato entero, referencias a sus hijos
- * izquierdo y derecho, y coordenadas (x, y) para el dibujo
- * en pantalla. Las coordenadas son responsabilidad de la vista,
- * pero se guardan en el nodo para evitar mapas auxiliares.
- */
 public class Nodo {
 
     private int dato;
     private Nodo hijoIzquierdo;
     private Nodo hijoDerecho;
 
-    // Coordenadas para el dibujo (las asigna la vista).
     private double x;
     private double y;
 
-    // Campos auxiliares para el algoritmo de layout Reingold-Tilford.
-    // No forman parte de la lógica del ABB; solo los usa LayoutArbol.
+    // Campos auxiliares de LayoutArbol (Reingold-Tilford), no del ABB.
     private double prelim;
     private double mod;
 
@@ -84,7 +75,6 @@ public class Nodo {
         this.mod = mod;
     }
 
-    /** Indica si el nodo es una hoja (sin hijos). */
     public boolean esHoja() {
         return hijoIzquierdo == null && hijoDerecho == null;
     }

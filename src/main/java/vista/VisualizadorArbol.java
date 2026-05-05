@@ -21,12 +21,6 @@ import modelo.Nodo;
 import util.LayoutArbol;
 import vista.NodoVisual.Estado;
 
-/**
- * Visualizador del árbol basado en Scene Graph (no Canvas).
- * Cada Nodo del modelo se mapea a un NodoVisual; las posiciones
- * se calculan con LayoutArbol (Reingold-Tilford) y se animan con
- * FadeTransition + TranslateTransition. Soporta zoom y pan.
- */
 public class VisualizadorArbol extends Pane {
 
     private static final double SEPARACION_HORIZONTAL = 60.0;
@@ -89,7 +83,6 @@ public class VisualizadorArbol extends Pane {
         actualizar();
     }
 
-    /** Recalcula posiciones, anima transiciones y redibuja aristas. */
     public void actualizar() {
         if (arbol == null) {
             return;
@@ -206,10 +199,8 @@ public class VisualizadorArbol extends Pane {
         if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
             return;
         }
-        // Fijamos la posición final de inmediato y compensamos con
-        // translate, así si la animación se interrumpe el layout
-        // sigue siendo correcto y la siguiente arranca desde donde
-        // quedó visualmente (no desde una posición fantasma).
+        // Layout final inmediato + translate compensatorio: si la animación se interrumpe,
+        // el layout queda correcto y la siguiente arranca desde la posición visual real.
         nv.setLayoutX(xDestino);
         nv.setLayoutY(yDestino);
         nv.setTranslateX(-dx);

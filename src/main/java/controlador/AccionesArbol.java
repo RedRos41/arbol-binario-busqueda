@@ -1,10 +1,5 @@
 package controlador;
 
-/**
- * Acciones disponibles en la interfaz gráfica.
- * El panel de controles las invoca; el controlador principal las
- * implementa contra el modelo y la vista.
- */
 public interface AccionesArbol {
 
     // Modificación

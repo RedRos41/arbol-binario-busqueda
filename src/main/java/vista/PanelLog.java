@@ -13,11 +13,6 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 
-/**
- * Panel lateral que registra el resultado de cada operación
- * ejecutada sobre el árbol. Cada entrada lleva una marca de
- * tiempo y un color según el tipo (info, éxito, error).
- */
 public class PanelLog extends VBox {
 
     public enum Tipo { INFO, EXITO, ERROR }

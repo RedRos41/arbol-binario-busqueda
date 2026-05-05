@@ -14,11 +14,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/**
- * Panel lateral con todos los controles para invocar las
- * operaciones del árbol. Incluye un slider para regular la
- * velocidad de las animaciones y un botón para centrar la vista.
- */
 public class PanelControles extends VBox {
 
     private static final double ESPACIADO_SECCION = 14.0;
@@ -47,12 +42,10 @@ public class PanelControles extends VBox {
                 construirSeccionVista());
     }
 
-    /** Velocidad actual de animación en milisegundos por paso. */
     public double getVelocidadAnimacionMs() {
         return sliderVelocidad.getValue();
     }
 
-    /** Conecta el botón "Centrar vista" con el visualizador. */
     public void setAccionCentrar(Runnable accion) {
         this.accionCentrar = accion;
     }
@@ -169,7 +162,6 @@ public class PanelControles extends VBox {
         return campo;
     }
 
-    /** Asocia un campo a una acción para que Enter la dispare. */
     private TextField vincularEnter(TextField campo, Runnable accion) {
         campo.setOnAction(evento -> accion.run());
         return campo;
