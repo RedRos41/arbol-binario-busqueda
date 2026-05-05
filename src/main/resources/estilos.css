@@ -1,0 +1,486 @@
+/* =================================================================
+   Estilos de la aplicación - Tema oscuro moderno (Catppuccin Mocha)
+   Universidad del Quindío - Estructura de Datos
+   ================================================================= */
+
+.root {
+    -fx-font-family: "Inter", "Segoe UI", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #1e1e2e;
+    -fx-background: #1e1e2e;
+    -fx-control-inner-background: #313244;
+    -fx-text-fill: #cdd6f4;
+}
+
+.contenedor-raiz {
+    -fx-background-color: #11111b;
+}
+
+/* ----------------- Paneles laterales ----------------- */
+
+.panel-controles {
+    -fx-background-color: #181825;
+}
+
+.panel-log {
+    -fx-background-color: #181825;
+    -fx-border-color: #313244;
+    -fx-border-width: 0 0 0 1;
+}
+
+.contenedor-visualizador {
+    -fx-background-color: #1e1e2e;
+}
+
+/* ----------------- Visualizador del árbol ----------------- */
+
+.visualizador-arbol {
+    -fx-background-color: #1e1e2e;
+    -fx-cursor: open-hand;
+}
+
+.arista {
+    -fx-stroke: #585b70;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+}
+
+.nodo-visual {
+    -fx-cursor: hand;
+}
+
+.nodo-visual .circulo-nodo {
+    -fx-fill: linear-gradient(to bottom, #9ec1ff, #74a3f0);
+    -fx-stroke: #4a78c8;
+    -fx-stroke-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 6, 0, 0, 2);
+}
+
+.nodo-visual .texto-nodo {
+    -fx-fill: #1e1e2e;
+    -fx-font-family: "Inter", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.nodo-visual:hover .circulo-nodo {
+    -fx-fill: linear-gradient(to bottom, #b0d0ff, #89b4fa);
+}
+
+.nodo-visual:resaltado .circulo-nodo {
+    -fx-fill: linear-gradient(to bottom, #ffeec6, #f9e2af);
+    -fx-stroke: #d4ad58;
+    -fx-effect: dropshadow(gaussian, rgba(249, 226, 175, 0.55), 10, 0.4, 0, 0);
+}
+
+.nodo-visual:exito .circulo-nodo {
+    -fx-fill: linear-gradient(to bottom, #c8f0bf, #a6e3a1);
+    -fx-stroke: #6db866;
+    -fx-effect: dropshadow(gaussian, rgba(166, 227, 161, 0.7), 12, 0.5, 0, 0);
+}
+
+.nodo-visual:error .circulo-nodo {
+    -fx-fill: linear-gradient(to bottom, #f8a8c0, #f38ba8);
+    -fx-stroke: #c95f80;
+    -fx-effect: dropshadow(gaussian, rgba(243, 139, 168, 0.6), 10, 0.4, 0, 0);
+}
+
+/* ----------------- Tipografía ----------------- */
+
+.titulo-aplicacion {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #cdd6f4;
+    -fx-padding: 0 0 8 0;
+}
+
+.titulo-panel {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cdd6f4;
+    -fx-padding: 0 0 4 0;
+}
+
+.titulo-seccion {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #89b4fa;
+    -fx-padding: 6 0 4 0;
+}
+
+.texto-info {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+}
+
+.seccion {
+    -fx-padding: 8 0 8 0;
+    -fx-border-color: transparent transparent #313244 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.seccion:last-child {
+    -fx-border-width: 0;
+}
+
+/* ----------------- Campos de texto ----------------- */
+
+.campo-texto, .text-field {
+    -fx-background-color: #313244;
+    -fx-text-fill: #cdd6f4;
+    -fx-prompt-text-fill: #6c7086;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #45475a;
+    -fx-border-width: 1;
+    -fx-padding: 6 10;
+    -fx-font-size: 13px;
+}
+
+.campo-texto:focused, .text-field:focused {
+    -fx-border-color: #89b4fa;
+    -fx-effect: dropshadow(gaussian, rgba(137, 180, 250, 0.25), 6, 0.4, 0, 0);
+}
+
+/* ----------------- Botones ----------------- */
+
+.boton {
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #1e1e2e;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 4, 0, 0, 1);
+}
+
+.boton:pressed {
+    -fx-translate-y: 1;
+    -fx-effect: none;
+}
+
+.boton-primario {
+    -fx-background-color: linear-gradient(to bottom, #89b4fa, #74a3f0);
+}
+
+.boton-primario:hover {
+    -fx-background-color: linear-gradient(to bottom, #9ec1ff, #89b4fa);
+}
+
+.boton-secundario {
+    -fx-background-color: #45475a;
+    -fx-text-fill: #cdd6f4;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #585b70;
+}
+
+.boton-acento {
+    -fx-background-color: linear-gradient(to bottom, #cba6f7, #b794e8);
+}
+
+.boton-acento:hover {
+    -fx-background-color: linear-gradient(to bottom, #d6b6ff, #cba6f7);
+}
+
+.boton-peligro {
+    -fx-background-color: linear-gradient(to bottom, #f38ba8, #e57398);
+}
+
+.boton-peligro:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff9bba, #f38ba8);
+}
+
+/* ----------------- Slider de velocidad ----------------- */
+
+.slider-velocidad .track {
+    -fx-background-color: #313244;
+    -fx-background-radius: 4;
+    -fx-pref-height: 6;
+}
+
+.slider-velocidad .thumb {
+    -fx-background-color: #89b4fa;
+    -fx-background-radius: 100%;
+    -fx-pref-height: 16;
+    -fx-pref-width: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 4, 0, 0, 1);
+}
+
+.slider-velocidad .thumb:hover {
+    -fx-background-color: #b0d0ff;
+}
+
+.slider-velocidad .axis {
+    -fx-tick-label-fill: #6c7086;
+}
+
+/* ----------------- Tooltip ----------------- */
+
+.tooltip {
+    -fx-background-color: #313244;
+    -fx-text-fill: #cdd6f4;
+    -fx-background-radius: 6;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 8, 0.3, 0, 2);
+}
+
+/* ----------------- Panel de log ----------------- */
+
+.contenido-log {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+    -fx-line-spacing: 2;
+}
+
+.scroll-log {
+    -fx-background-color: #11111b;
+    -fx-background: #11111b;
+    -fx-border-color: #313244;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4;
+}
+
+.scroll-log .viewport {
+    -fx-background-color: #11111b;
+}
+
+.scroll-log .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.scroll-log .scroll-bar .thumb {
+    -fx-background-color: #45475a;
+    -fx-background-radius: 4;
+}
+
+.scroll-log .scroll-bar .thumb:hover {
+    -fx-background-color: #585b70;
+}
+
+.scroll-log .scroll-bar .increment-button,
+.scroll-log .scroll-bar .decrement-button,
+.scroll-log .scroll-bar .increment-arrow,
+.scroll-log .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+/* ----------------- Alerts ----------------- */
+
+.alert.warning {
+    -fx-background-color: #1e1e2e;
+}
+
+.alert .header-panel {
+    -fx-background-color: #181825;
+}
+
+.alert .content.label {
+    -fx-text-fill: #cdd6f4;
+}
+
+.alert .button {
+    -fx-background-color: #89b4fa;
+    -fx-text-fill: #1e1e2e;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6;
+    -fx-padding: 6 16;
+    -fx-cursor: hand;
+}
+
+/* ----------------- Slider de velocidad ----------------- */
+
+.etiqueta-control {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+    -fx-padding: 4 0 0 0;
+}
+
+.slider-velocidad .track {
+    -fx-background-color: #313244;
+    -fx-background-radius: 3;
+    -fx-pref-height: 6;
+}
+
+.slider-velocidad .thumb {
+    -fx-background-color: #89b4fa;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(137,180,250,0.45), 6, 0.4, 0, 0);
+    -fx-cursor: hand;
+}
+
+.slider-velocidad .axis,
+.slider-velocidad .tick-mark {
+    -fx-background-color: #45475a;
+    -fx-fill: #45475a;
+}
+
+/* ----------------- Visualizador del árbol ----------------- */
+
+.visualizador-arbol {
+    -fx-background-color: #1e1e2e;
+    -fx-cursor: open-hand;
+}
+
+.visualizador-arbol:pressed {
+    -fx-cursor: closed-hand;
+}
+
+.mensaje-vacio {
+    -fx-text-fill: #6c7086;
+    -fx-font-size: 16px;
+    -fx-font-style: italic;
+}
+
+/* ----------------- Scroll de controles ----------------- */
+
+.scroll-controles {
+    -fx-background-color: #181825;
+    -fx-background: #181825;
+    -fx-border-color: #313244;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 0;
+}
+
+.scroll-controles > .viewport {
+    -fx-background-color: #181825;
+}
+
+.scroll-controles .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+    -fx-padding: 4 0;
+}
+
+.scroll-controles .scroll-bar .thumb {
+    -fx-background-color: #45475a;
+    -fx-background-radius: 4;
+}
+
+.scroll-controles .scroll-bar .thumb:hover {
+    -fx-background-color: #585b70;
+}
+
+.scroll-controles .scroll-bar .increment-button,
+.scroll-controles .scroll-bar .decrement-button,
+.scroll-controles .scroll-bar .increment-arrow,
+.scroll-controles .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+/* ----------------- Panel de pseudocódigo ----------------- */
+
+.panel-pseudocodigo {
+    -fx-background-color: #181825;
+}
+
+.subtitulo-pseudocodigo {
+    -fx-text-fill: #cba6f7;
+    -fx-font-size: 12px;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-weight: 600;
+    -fx-padding: 0 0 4 0;
+}
+
+.contenedor-lineas {
+    -fx-background-color: #11111b;
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+}
+
+.scroll-pseudo {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: #313244;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.scroll-pseudo .viewport {
+    -fx-background-color: #11111b;
+    -fx-background-radius: 6;
+}
+
+.scroll-pseudo .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.scroll-pseudo .scroll-bar .thumb {
+    -fx-background-color: #45475a;
+    -fx-background-radius: 4;
+}
+
+.scroll-pseudo .scroll-bar .thumb:hover {
+    -fx-background-color: #585b70;
+}
+
+.scroll-pseudo .scroll-bar .increment-button,
+.scroll-pseudo .scroll-bar .decrement-button,
+.scroll-pseudo .scroll-bar .increment-arrow,
+.scroll-pseudo .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: " ";
+}
+
+.linea-pseudo {
+    -fx-text-fill: #a6adc8;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 2 6;
+    -fx-background-radius: 4;
+}
+
+.linea-pseudo.linea-activa {
+    -fx-text-fill: #f9e2af;
+    -fx-font-weight: 700;
+    -fx-background-color: rgba(249, 226, 175, 0.12);
+    -fx-border-color: rgba(249, 226, 175, 0.35);
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 0;
+}
+
+.texto-estado {
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 13px;
+    -fx-padding: 6 8;
+    -fx-background-color: #11111b;
+    -fx-background-radius: 6;
+    -fx-border-color: #313244;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-min-height: 56;
+}
+
+/* ----------------- SplitPane lateral ----------------- */
+
+.split-lateral {
+    -fx-background-color: #181825;
+    -fx-padding: 0;
+    -fx-border-color: #313244;
+    -fx-border-width: 0 0 0 1;
+}
+
+.split-lateral > .split-pane-divider {
+    -fx-background-color: #313244;
+    -fx-padding: 0 0 0 0;
+    -fx-pref-height: 4;
+}
+
+.split-lateral > .split-pane-divider:hover {
+    -fx-background-color: #45475a;
+}

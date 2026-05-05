@@ -1,0 +1,24 @@
+# Maven & build
+target/
+
+# Lanzador local (no se sube al repo)
+ejecutar.bat
+.jdk/
+.maven/
+
+# Java
+*.class
+
+# IDEs
+.idea/
+.vscode/
+.eclipse/
+*.iml
+*.iws
+*.ipr
+nbproject/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
